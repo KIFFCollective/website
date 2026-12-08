@@ -17,6 +17,28 @@ Hoard lets you keep large files in Git repos hosted on [Cloudflare Artifacts](ht
 
 Hoard is a Cloudflare Worker that sits in front of Artifacts.
 
+This diagram shows how Git and Git LFS traffic go through Hoard to Artifacts and R2.
+
+<pre class="mermaid">
+graph LR;
+
+subgraph Regular Git Commands;
+A[Git Operations]
+B[Git LFS Operations]
+end;
+
+A-->W;
+B-->W;
+
+W[Hoard Worker]
+
+ART[Cloudflare Artifacts]
+R2[Cloudflare R2]
+
+W-->ART
+W-->R2
+</pre>
+
 - Normal Git traffic passes through to Artifacts unchanged.
 - Git LFS traffic is answered by Hoard, which keeps the file contents in R2.
 - File contents go straight between your computer and R2. They never pass through the Worker.
