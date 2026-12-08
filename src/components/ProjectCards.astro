@@ -1,0 +1,30 @@
+---
+/* A grid of cards, one per project page. Used on the home page and on /projects. */
+import { getProjects, projectHref } from "@/lib/projects";
+
+interface Props {
+  /** Heading level for each card's title. */
+  as?: "h2" | "h3";
+}
+const { as: Heading = "h3" } = Astro.props;
+const projects = await getProjects();
+---
+
+<ul class="not-prose grid gap-4 sm:grid-cols-2 list-none p-0 m-0" role="list">
+  {projects.map((entry) => (
+    <li class="m-0">
+      <a
+        href={projectHref(entry)}
+        class="group flex h-full flex-col gap-2 rounded-lg border border-border bg-card p-5 no-underline transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+      >
+        <Heading class="m-0 text-lg font-semibold text-foreground group-hover:underline">{entry.data.title}</Heading>
+        <p class="m-0 text-sm leading-6 text-muted-foreground">{entry.data.project.pitch}</p>
+        <p class="m-0 mt-auto pt-2 text-xs text-muted-foreground">
+          <span class="font-medium text-foreground">{entry.data.project.status}</span>
+          <span aria-hidden="true"> · </span>
+          <span><span class="sr-only">Licence: </span>{entry.data.project.license}</span>
+        </p>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,21 @@
+---
+/* The facts box at the top of a project page, read from its `project` frontmatter. */
+import type { ProjectEntry } from "@/lib/projects";
+
+interface Props {
+  project: ProjectEntry["data"]["project"];
+}
+const { project } = Astro.props;
+const repoLabel = project.repo.replace(/^https:\/\/github\.com\//, "");
+---
+
+<dl class="not-prose mb-8 grid gap-x-6 gap-y-3 rounded-lg border border-border bg-card p-5 text-sm sm:grid-cols-[max-content_1fr]">
+  <dt class="font-medium text-muted-foreground">Status</dt>
+  <dd class="m-0 text-foreground">{project.status}</dd>
+  <dt class="font-medium text-muted-foreground">Licence</dt>
+  <dd class="m-0 text-foreground">{project.license}</dd>
+  <dt class="font-medium text-muted-foreground">Runs on</dt>
+  <dd class="m-0 text-foreground">{project.runsOn}</dd>
+  <dt class="font-medium text-muted-foreground">Source</dt>
+  <dd class="m-0"><a href={project.repo} class="text-foreground underline underline-offset-4">{repoLabel}</a></dd>
+</dl>

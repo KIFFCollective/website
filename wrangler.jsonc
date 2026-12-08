@@ -3,7 +3,9 @@
   "name": "kiff-website",
   "compatibility_date": "2024-08-19",
   "assets": {
-    "directory": "./"
+    // The static site that `npm run build` writes.
+    "directory": "./dist",
+    "not_found_handling": "404-page"
   },
   "routes": [
     { "pattern": "kiff.website", "custom_domain": true },
