@@ -1,0 +1,73 @@
+---
+/**
+ * The home page: a custom landing page, not a docs page. It uses the same
+ * header, theme and styles as the rest of the site.
+ */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Header from "@/components/Header.astro";
+import ProjectCards from "@/components/ProjectCards.astro";
+import { config } from "virtual:nimbus/config";
+import { withBase } from "@cloudflare/nimbus-docs/runtime";
+
+const SUPPORT_URL = "https://opencollective.com/kiff";
+const aboutHref = withBase("/about/", import.meta.env.BASE_URL);
+const projectsHref = withBase("/projects/", import.meta.env.BASE_URL);
+---
+
+<BaseLayout title={config.title} description={config.description}>
+  <div class="flex flex-col min-h-screen">
+    <Header showSidebar={false} />
+    <main id="main-content" tabindex="-1" class="flex-1 w-full">
+      <section class="mx-auto max-w-3xl px-4 md:px-6 pt-16 pb-12">
+        <p class="text-sm font-medium text-muted-foreground m-0">Keep It Free Forever</p>
+        <h1
+          class="mt-2 text-foreground [text-wrap:balance]"
+          style="font-size: var(--nb-h1-size); line-height: var(--nb-h1-leading); font-weight: var(--nb-h1-weight); letter-spacing: var(--nb-h1-tracking);"
+        >
+          We make free software, and we keep it free.
+        </h1>
+        <div class="mt-4 flex flex-col gap-4 text-[1.0625rem] leading-relaxed text-muted-foreground [text-wrap:pretty]">
+          <p>
+            KIFF is a collective. Everything we make is free software with an open source licence, and it stays free forever.
+          </p>
+          <p>
+            We are run in the open, under the Open Collective community guidelines. We are funded only through{" "}
+            <a href={SUPPORT_URL} class="text-foreground underline underline-offset-4">Open Collective</a>, where every
+            payment in and out is public.
+          </p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href={SUPPORT_URL}
+            class="inline-flex items-center rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground no-underline transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+          >
+            Support KIFF on Open Collective
+          </a>
+          <a
+            href={aboutHref}
+            class="inline-flex items-center rounded-lg border border-border px-4 py-2 font-medium text-foreground no-underline transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+          >
+            About KIFF
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="projects-heading" class="mx-auto max-w-3xl px-4 md:px-6 pb-16">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 id="projects-heading" class="m-0 text-xl font-semibold text-foreground">Projects</h2>
+          <a href={projectsHref} class="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">All projects</a>
+        </div>
+        <p class="mt-2 mb-6 text-sm text-muted-foreground">Each project has its own licence.</p>
+        <ProjectCards />
+      </section>
+    </main>
+    <footer class="border-t border-border">
+      <div class="mx-auto max-w-3xl px-4 md:px-6 py-6 text-sm text-muted-foreground">
+        <p class="m-0">
+          This website's <a href="https://github.com/KIFFCollective/website" class="underline underline-offset-4 hover:text-foreground">source</a>{" "}
+          is under the AGPL-3.0 licence. Each project has its own licence.
+        </p>
+      </div>
+    </footer>
+  </div>
+</BaseLayout>
