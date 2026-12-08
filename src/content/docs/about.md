@@ -39,7 +39,7 @@ We only take money through [KIFF on Open Collective](https://opencollective.com/
 
 ## AI
 
-KIFF uses AI, and we say so openly. For example, on Hoard, people wrote the specification, and AI wrote code, reviews, documentation and research that people then reviewed and edited.
+KIFF uses AI, and we say so openly. People set the direction and write the specifications. AI helps write code, reviews, documentation and research, and people review and edit what it produces.
 
 ## This website
 
