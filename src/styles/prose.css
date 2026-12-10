@@ -402,3 +402,9 @@
   text-decoration: none;
   margin-inline-start: 0.0625rem;
 }
+
+.docs-content figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-muted-foreground);
+}

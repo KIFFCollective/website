@@ -1,0 +1,61 @@
+---
+title: UI kit
+description: A shared set of styles and components so KIFF apps look and behave the same.
+sidebar:
+  order: 3
+---
+
+import ProjectFacts from "../../components/ProjectFacts.astro";
+
+<ProjectFacts
+  project={{
+    status: "Early, and an experiment",
+    license: "AGPL-3.0-or-later",
+    runsOn: "Svelte 5 apps",
+    repo: "https://github.com/KIFFCollective/kiff-ui",
+  }}
+/>
+
+The KIFF UI kit is a shared set of styles and components so KIFF apps look and behave the same. It is plain CSS in layers, with Svelte 5 components built on [Bits UI](https://bits-ui.com), a few page layouts, charts, and a data table with sorting handled by the server.
+
+**[Try the live demo at ui.kiff.website](https://ui.kiff.website)**
+
+## What it looks like
+
+Colours follow your system's light or dark setting.
+
+<figure>
+
+![The KIFF UI home page in light mode, with a headline, two buttons and three stat cards.](../../assets/ui-kit/hero-light.png)
+
+<figcaption>The home page layout.</figcaption>
+</figure>
+
+<figure>
+
+![The dashboard page in dark mode, with a sidebar, four stat cards and two charts.](../../assets/ui-kit/dashboard-dark.png)
+
+<figcaption>The dashboard layout in dark mode, with a sidebar, stat cards and charts.</figcaption>
+</figure>
+
+<figure>
+
+![The charts page in light mode, with a line chart and a stacked area chart.](../../assets/ui-kit/charts-light.png)
+
+<figcaption>Charts, each with its data in a table underneath.</figcaption>
+</figure>
+
+<figure>
+
+![Two phone screens side by side. On the left is the home page. On the right is the dashboard with its menu open.](../../assets/ui-kit/phone.png)
+
+<figcaption>The same pages on a phone.</figcaption>
+</figure>
+
+## Status
+
+The kit is early, and an experiment. It is not published to npm yet.
+
+## Get started
+
+The [README](https://github.com/KIFFCollective/kiff-ui#readme) covers running the demo and adding the kit to an app. The source is at [KIFFCollective/kiff-ui](https://github.com/KIFFCollective/kiff-ui).
