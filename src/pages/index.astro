@@ -11,6 +11,7 @@ import { withBase } from "@cloudflare/nimbus-docs/runtime";
 
 const SUPPORT_URL = "https://opencollective.com/kiff";
 const aboutHref = withBase("/about/", import.meta.env.BASE_URL);
+const uiKitHref = withBase("/ui-kit/", import.meta.env.BASE_URL);
 const projectsHref = withBase("/projects/", import.meta.env.BASE_URL);
 ---
 
@@ -59,6 +60,10 @@ const projectsHref = withBase("/projects/", import.meta.env.BASE_URL);
         </div>
         <p class="mt-2 mb-6 text-sm text-muted-foreground">Each project has its own licence.</p>
         <ProjectCards />
+        <p class="mt-6 mb-0 text-sm text-muted-foreground">
+          We also share a <a href={uiKitHref} class="text-foreground underline underline-offset-4">UI kit</a>, so KIFF
+          apps look and behave the same.
+        </p>
       </section>
     </main>
     <footer class="border-t border-border">
