@@ -5,7 +5,7 @@ sidebar:
   order: 4
 project:
   pitch: Turn images into GPU-compressed textures, over an HTTP API or MCP.
-  status: First milestone done
+  status: Early, but it works
   license: AGPL-3.0-or-later
   runsOn: Cloudflare Workers, Queues, R2 and Sandbox containers (Workers Paid)
   repo: https://github.com/KIFFCollective/Paparazzi
@@ -16,16 +16,18 @@ Paparazzi converts images into GPU-compressed textures. You send an image and ge
 ## What it does
 
 - Writes BC1 to BC7, BC6H, ASTC, ETC and ASTC HDR textures, as DDS or KTX2 files.
+- Can resize, round sizes to a power of two, rearrange colour channels, and prepare normal maps and cube maps before converting. HDR images cannot be resized.
 - Works through an HTTP API, and as an MCP server so AI clients can use it.
+- Can use [Bouncer](/projects/bouncer/) for sign-in and API keys.
 - Uses the best tool for each kind of work: ctt for most textures, basisu for HDR, and libvips for animated and newer image formats.
 
 The client uploads an image in parts to R2 and sends a job. A queue starts a Cloudflare Sandbox container with no network access. The container converts the image and writes the result to a second R2 bucket. A scheduled task fails stuck jobs and marks old files as expired.
 
 ## Status
 
-The first milestone is done: it works end to end and is deployed. The next milestone adds API keys and ownership checks so it is safe to open up. Until then, every route except health and formats needs a token signed with your own secret.
+It works end to end and is deployed, but there is no release yet. Each caller can only see their own files and jobs. Sign-in is either through Bouncer or with tokens signed with your own secret. Presets, several outputs from one upload and previews are planned and not built.
 
-You need a Cloudflare account on Workers Paid with access to Containers.
+You need a Cloudflare account on Workers Paid with access to Containers, Node.js 24.21 or later, and Docker. On Windows, running it locally also needs WSL.
 
 ## Get started
 

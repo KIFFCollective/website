@@ -7,7 +7,7 @@ project:
   pitch: A small, self-hosted cross-posting router that an AI client can post through.
   status: Early, but it posts
   license: AGPL-3.0-or-later
-  runsOn: Cloudflare Workers and D1 (the free plan is enough for personal use)
+  runsOn: Cloudflare Workers, D1 and R2 (meant to fit the free plans)
   repo: https://github.com/KIFFCollective/Postarella
 ---
 
@@ -16,16 +16,17 @@ Postarella sends one post to several social networks. It runs on your own Cloudf
 ## What it does
 
 - An AI client, such as Claude, schedules posts through Postarella's MCP server.
-- A small dashboard handles setup and shows the queue. It has a Board, Compose, Connections and a page for each post.
+- A small dashboard handles setup and shows the queue. It has a Board, Compose, the Cellar (your images), Connections and a page for each post.
+- Posts can carry up to four images with alt text, and can be written as threads.
 - Each post goes to each network separately. If one network fails, only that one is retried.
 - The AI client never sees your network passwords or tokens.
 - One deploy has one owner. The first account you create is the owner, and sign-up closes after that.
 
-Bluesky, Mastodon and X work today. X is optional, because X charges for each post. YouTube and media uploads come later.
+Bluesky, Mastodon, Discord and X work today. X is optional, because X charges for each post. Facebook Pages, Instagram and YouTube are planned and not built. Video is not supported. There is no first release (0.1.0) yet.
 
 ## What it costs
 
-The Cloudflare Workers free plan is enough for personal use. Bluesky and Mastodon are free. X charges per post, and much more for posts with links. The README lists the current prices.
+The Cloudflare free plans are meant to be enough for personal use. You need to turn on R2 storage, and Cloudflare may ask for a payment method for that. Bluesky, Mastodon and Discord are free. X charges per post, and much more for posts with links. The README lists the current prices.
 
 ## Get started
 
