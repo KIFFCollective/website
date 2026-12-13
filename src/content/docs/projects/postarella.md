@@ -24,6 +24,22 @@ Postarella sends one post to several social networks. It runs on your own Cloudf
 
 Bluesky, Mastodon, Discord and X work today. X is optional, because X charges for each post. Facebook Pages, Instagram and YouTube are planned and not built. Video is not supported. There is no first release (0.1.0) yet.
 
+## What it looks like
+
+<figure>
+
+![The Postarella Board: a table of upcoming posts with the time, network, text and status of each.](../../../assets/postarella/board.png)
+
+<figcaption>See what goes out next, and where. The accounts and posts shown are made up.</figcaption>
+</figure>
+
+<figure>
+
+![The Compose page: a post about a Saturday market, with one of three pictures ticked to go with it.](../../../assets/postarella/compose.png)
+
+<figcaption>Write once and pick your pictures. Networks and time are chosen further down.</figcaption>
+</figure>
+
 ## What it costs
 
 The Cloudflare free plans are meant to be enough for personal use. You need to turn on R2 storage, and Cloudflare may ask for a payment method for that. Bluesky, Mastodon and Discord are free. X charges per post, and much more for posts with links. The README lists the current prices.
